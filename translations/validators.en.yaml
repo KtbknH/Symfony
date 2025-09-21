@@ -1,0 +1,26 @@
+# translations/validators.en.yaml
+
+# --- COMMENTAIRE ---
+commentaire.nom.not_blank: "Please enter a username."
+commentaire.note.range: "The rating must be between 1 and 5."
+field.not_blank: "This field cannot be blank."
+
+# --- ETABLISSEMENT ---
+etablissement.nom.not_blank: "Please enter an establishment name."
+etablissement.nature.not_blank: "Please enter an establishment type."
+etablissement.secteur.not_null: "The role is required."
+etablissement.secteur.type: "The role must be an instance of Secteur."
+etablissement.longitude.range: "Longitude must be between -180 and 180."
+etablissement.latitude.range: "Latitude must be between -90 and 90."
+etablissement.adresse.not_blank: "Please enter an address."
+etablissement.departement.not_blank: "Please enter a department."
+etablissement.region.not_blank: "Please enter a region."
+etablissement.academie.not_blank: "Please enter an academy."
+etablissement.commune.not_blank: "Please enter a municipality."
+etablissement.code_departement.not_blank: "Please enter a department code."
+etablissement.code_academie.not_blank: "Please enter an academy code."
+etablissement.code_region.not_blank: "Please enter a region code."
+etablissement.code_commune.not_blank: "Please enter a municipality code."
+etablissement.coordX.not_blank: "Please enter a coordinate X."
+etablissement.coordY.not_blank: "Please enter a coordinate Y."
+etablissement.date_ouverture.not_blank: "Please enter an opening date."

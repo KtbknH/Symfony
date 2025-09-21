@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cartographie des établissements{% endblock %}
+
+{% block body %}
+    <h1>Cartographie des établissements de la commune {{ commune }}</h1>
+
+    <!-- Div où la carte sera affichée -->
+    <div id="map" style="height: 500px;"></div>
+
+    <!-- Ajouter le lien vers le CSS de Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"
+          integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
+          crossorigin=""/>
+
+    <!-- Ajouter le script JS de Leaflet -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"
+            integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
+            crossorigin=""></script>
+
+    <!-- Script JavaScript pour initialiser la carte et les marqueurs -->
+    <script>
+        const draw_map = (data) => {
+            const map = L.map('map')
+                .fitBounds(data.map((d) => [d.lat, d.lon]))
+                .addLayer(L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }));
+
+            data.forEach((etablissement) => {
+                L.marker([etablissement.lat, etablissement.lon])
+                    .addTo(map)
+                    .bindPopup("<b>" + etablissement.nom + "</b>");
+            });
+        };
+
+        const data = [
+            {% for etablissement in etablissements %}
+            {
+                nom: "{{ etablissement.nom }}",
+                lat: {{ etablissement.lat }},
+                lon: {{ etablissement.lon }}
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ];
+
+        draw_map(data);
+    </script>
+    <div class="text-center">
+        <br>
+        <a href="{{ path('app_commune', {'code_commune': codeCommune}) }}" class="btn btn-secondary mt-3">Liste des établissements de la commune  {{ commune }}</a>
+    </div>
+    <div class="text-center">
+        <br>
+        <a href="{{ path('app_etablissements') }}" class="btn btn-secondary mt-3">Liste de tous les établissements</a>
+    </div>
+{% endblock %}

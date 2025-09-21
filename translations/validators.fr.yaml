@@ -1,0 +1,26 @@
+# translations/validators.fr.yaml
+
+# --- COMMENTAIRE ---
+commentaire.nom.not_blank: "Veuillez saisir un nom d'utilisateur."
+commentaire.note.range: "La note doit être comprise entre 1 et 5."
+field.not_blank: "Ce champ ne peut pas être vide."
+
+# --- ETABLISSEMENT ---
+etablissement.nom.not_blank: "Veuillez saisir un nom d'établissement."
+etablissement.nature.not_blank: "Veuillez saisir une nature d'établissement."
+etablissement.secteur.not_null: "Le rôle est requis."
+etablissement.secteur.type: "Le rôle doit être une instance de Secteur."
+etablissement.longitude.range: "La longitude doit être comprise entre -180 et 180."
+etablissement.latitude.range: "La latitude doit être comprise entre -90 et 90."
+etablissement.adresse.not_blank: "Veuillez saisir une adresse."
+etablissement.departement.not_blank: "Veuillez saisir un département."
+etablissement.region.not_blank: "Veuillez saisir une région."
+etablissement.academie.not_blank: "Veuillez saisir une académie."
+etablissement.commune.not_blank: "Veuillez saisir une commune."
+etablissement.code_departement.not_blank: "Veuillez saisir un code département."
+etablissement.code_academie.not_blank: "Veuillez saisir un code académie."
+etablissement.code_region.not_blank: "Veuillez saisir un code région."
+etablissement.code_commune.not_blank: "Veuillez saisir un code commune."
+etablissement.coordX.not_blank: "Veuillez saisir une coordonnée X."
+etablissement.coordY.not_blank: "Veuillez saisir une coordonnée Y."
+etablissement.date_ouverture.not_blank: "Veuillez saisir une date d'ouverture."

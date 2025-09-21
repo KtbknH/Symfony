@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Ajouter un commentaire</h1>
+    {{ form_start(form) }}
+    {{ form_errors(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-primary">Enregistrer</button>
+    <button class="btn btn-secondary" onclick="window.location.href='{{ path('show_commentaires', {'id':id}) }}'">Annuler</button>
+    {{ form_end(form) }}
+{% endblock %}
